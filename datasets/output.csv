@@ -1,8 +1,0 @@
-TransactionId,CustomerId,Date,Amount,Currency,ProductCode,Status,PaymentMethod,ProductName
-TX-1001,CUST-001,2025-02-15T17:23:10Z,125.99,USD,PRD-100,completed,card,Wireless Mouse
-TX-1002,CUST-002,2025-02-15T18:10:22Z,49.95,EUR,PRD-201,completed,paypal,Mechanical Keyboard
-TX-1005,CUST-004,2025-02-16T14:45:00Z,299.99,USD,PRD-405,completed,card,4K Monitor
-TX-1006,CUST-001,2025-02-16T15:20:45Z,7.99,EUR,PRD-107,completed,paypal,Webcam
-TX-1007,CUST-005,2025-02-17T11:00:00Z,59.99,USD,PRD-210,completed,card,Laptop Stand
-TX-1009,CUST-006,2025-02-17T17:45:20Z,149.50,GBP,PRD-310,completed,paypal,USB Hub
-TX-1010,CUST-003,2025-02-18T10:30:00Z,32.25,EUR,PRD-102,completed,crypto,USB Cable

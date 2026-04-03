@@ -5,7 +5,7 @@ namespace ETL_CLI.Middlewares;
 
 public class EnrichProductNameMiddleware : IMiddleware<EtlContext>
 {
-    private readonly IProductLookup _productLookup; // интерфейс-стратегия внутри middleware
+    private readonly IProductLookup _productLookup;
 
     public EnrichProductNameMiddleware(IProductLookup productLookup)
     {

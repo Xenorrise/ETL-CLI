@@ -44,8 +44,8 @@ public static class Program
             Console.WriteLine("Обработка успешно завершена.");
             if (result.Metadata.TryGetValue("ProcessedRecordCount", out var count))
                 Console.WriteLine($"Обработано записей: {count}");
-            if (result.Metadata.TryGetValue("TotalAmountUSD", out var total))
-                Console.WriteLine($"Общая сумма (USD): {total}");
+            if (result.Metadata.TryGetValue("TotalAmount", out var total))
+                Console.WriteLine($"Общая сумма: {total}");
         }
     }
 }

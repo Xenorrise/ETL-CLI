@@ -21,7 +21,6 @@ public class ValidationOnlyPipelineStrategy : IPipelineStrategy
             .Use(new ExtractMiddleware(_source))
             .Use(new ValidateMiddleware())
             .Use(new ProgressLoggingMiddleware(100));
-        // без Load – данные просто проходят валидацию и отбрасываются
         return pipeline;
     }
 }
