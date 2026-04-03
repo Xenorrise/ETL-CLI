@@ -1,30 +1,51 @@
 ﻿using ETL_CLI.Core;
 using ETL_CLI.Interfaces;
+using ETL_CLI.Middlewares;
 using ETL_CLI.Sinks;
 using ETL_CLI.Sources;
+using ETL_CLI.Strategies;
 
 namespace ETL_CLI;
 
-public class Program
+public static class Program
 {
     public static async Task Main(string[] args)
     {
-        // 1. Определяем источник и приемник
-        var source = new CsvDataSource("input.csv");
-        var sink = new CsvDataSink("output.csv");
+        var sourcePath = args.Length > 0 ? args[0] : "transactions.csv";
+        var sinkPath = args.Length > 1 ? args[1] : "output.csv";
+        var strategyName = args.Length > 2 ? args[2] : "full";
 
-        // 2. Создаем стратегию
-        IPipelineStrategy strategy = new CsvPipelineStrategy(source, sink);
+        var source = new CsvDataSource(sourcePath);
+        var sink = new CsvDataSink(sinkPath);
+        var productLookup = new DummyProductLookup();
+        var logger = new ConsoleLogger();
 
-        // 3. Строим и выполняем конвейер
+        IPipelineStrategy strategy = strategyName switch
+        {
+            "full" => new FullPipelineStrategy(source, sink, productLookup, logger),
+            "validate" => new ValidationOnlyPipelineStrategy(source, logger),
+            _ => new FullPipelineStrategy(source, sink, productLookup, logger)
+        };
+
         var pipeline = strategy.Build();
         var context = new EtlContext
         {
             CancellationToken = CancellationToken.None
         };
 
-        await pipeline.ExecuteAsync(context);
+        var result = await pipeline.ExecuteAsync(context);
 
-        Console.WriteLine("Обработка завершена.");
+        if (result.IsFaulted)
+        {
+            Console.WriteLine($"Конвейер завершился с ошибкой: {result.Error?.Message}");
+        }
+        else
+        {
+            Console.WriteLine("Обработка успешно завершена.");
+            if (result.Metadata.TryGetValue("ProcessedRecordCount", out var count))
+                Console.WriteLine($"Обработано записей: {count}");
+            if (result.Metadata.TryGetValue("TotalAmountUSD", out var total))
+                Console.WriteLine($"Общая сумма (USD): {total}");
+        }
     }
 }
