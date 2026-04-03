@@ -11,8 +11,8 @@ public static class Program
 {
     public static async Task Main(string[] args)
     {
-        var sourcePath = args.Length > 0 ? args[0] : "transactions.csv";
-        var sinkPath = args.Length > 1 ? args[1] : "output.csv";
+        var sourcePath = args.Length > 0 ? args[0] : "datasets/transactions.csv";
+        var sinkPath = args.Length > 1 ? args[1] : "datasets/output.csv";
         var strategyName = args.Length > 2 ? args[2] : "full";
 
         var source = new CsvDataSource(sourcePath);
